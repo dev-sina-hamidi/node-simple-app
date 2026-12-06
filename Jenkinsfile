@@ -1,11 +1,20 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS-24'
+    }
+
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Source code is available in workspace'
+                checkout scm
+                echo 'Source code downloaded successfully'
             }
         }
 
