@@ -48,6 +48,7 @@ pipeline {
                     --storage-opt vfs.ignore_chown_errors=true \
                     bud \
                     --network=host \
+                    --pid=host \
                     -t node-simple-app:${BUILD_NUMBER} .
                 '''
             }
