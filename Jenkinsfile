@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent {
         label 'build-agent'
@@ -53,5 +54,44 @@ pipeline {
                 '''
             }
         }
+
+        stage('Push Image to Docker') {
+            steps {
+                sh '''
+                    buildah \
+                    --storage-driver vfs \
+                    --storage-opt vfs.ignore_chown_errors=true \
+                    push \
+                    localhost/node-simple-app:${BUILD_NUMBER} \
+                    docker-daemon:node-simple-app:${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker rm -f node-simple-app || true
+
+                    docker run -d \
+                    --name node-simple-app \
+                    --restart unless-stopped \
+                    -p 3001:3000 \
+                    node-simple-app:${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                    sleep 3
+                    docker ps --filter name=node-simple-app
+                    curl --fail http://localhost:3001/health
+                '''
+                echo 'Deployment completed successfully!'
+            }
+        }
     }
 }
+```
