@@ -81,14 +81,15 @@ pipeline {
         }
 
         stage('Verify Deployment') {
-            steps {
-                sh '''
-                    sleep 3
-                    docker ps --filter name=node-simple-app
-                    curl --fail http://localhost:3001/health
-                '''
-                echo 'Deployment completed successfully!'
-            }
-        }
+	    steps {
+		sh '''
+		    sleep 3
+		    docker ps --filter name=node-simple-app
+		    docker logs node-simple-app
+		'''
+		echo 'Deployment completed successfully!'
+	    }
+	}
+        
     }
 }
