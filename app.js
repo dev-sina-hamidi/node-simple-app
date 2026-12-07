@@ -5,7 +5,7 @@ const app = express();
 const PORT = 3000;
 
 app.get('/', (req, res) => {
-    res.send('Hello from Node.js! Welcome to CI/CD with Jenkins');
+    res.send('Hi from Node.js! Welcome to CI/CD with Jenkins');
 });
 
 app.get('/about', (req, res) => {
