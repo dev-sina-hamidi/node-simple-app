@@ -43,7 +43,10 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    buildah --storage-driver vfs bud \
+                    buildah \
+                    --storage-driver vfs \
+                    --storage-opt vfs.ignore_chown_errors=true \
+                    bud \
                     --network=host \
                     -t node-simple-app:${BUILD_NUMBER} .
                 '''
