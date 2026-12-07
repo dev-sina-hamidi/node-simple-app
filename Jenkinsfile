@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'build-agent'
+    }
 
     tools {
         nodejs 'NodeJS-24'
@@ -34,7 +36,17 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'node --check app.js'
-                echo 'Application syntax check passed!'
+                echo 'Application test passed!'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    buildah --storage-driver vfs bud \
+                    --network=host \
+                    -t node-simple-app:${BUILD_NUMBER} .
+                '''
             }
         }
     }
