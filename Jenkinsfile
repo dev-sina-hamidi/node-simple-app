@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent {
         label 'build-agent'
@@ -13,7 +12,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -94,4 +92,3 @@ pipeline {
         }
     }
 }
-```
